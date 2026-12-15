@@ -29,6 +29,8 @@
 <link rel="manifest" href="https://d1yak0.github.io/manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://repository-images.githubusercontent.com" />
+<link rel="preconnect" href="https://mrtinmlr.github.io" />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
@@ -154,8 +156,8 @@
     .head-nav a{font-size:15px;color:var(--ink);text-decoration:none}
     .head-nav a:hover{text-decoration:underline}
   }
-  .skip-link{position:fixed;top:-80px;left:0;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:0 0 10px 0;font-size:15px;font-weight:500;text-decoration:none;transition:top .2s ease}
-  .skip-link:focus{top:0}
+  .skip-link{position:fixed;top:0;left:0;transform:translateY(-110%);z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:0 0 10px 0;font-size:15px;font-weight:500;text-decoration:none;transition:transform .2s ease}
+  .skip-link:focus{transform:none}
   .burger{appearance:none;border:2px solid transparent;background-clip:padding-box;background-color:transparent;cursor:pointer;width:48px;height:48px;margin-left:-10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:12px;transition:background-color .18s ease,transform .16s var(--ease)}
   .burger:active{background-color:var(--chip);transform:scale(.92)}
   .burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--text);transition:transform .35s var(--ease),opacity .25s ease}
@@ -192,7 +194,16 @@
   }
 
   /* ---------- HERO ---------- */
-  .hero{padding:72px 0 6px;text-align:center}
+  .hero{position:relative;padding:72px 0 6px;text-align:center;overflow:hidden}
+.hero h1,.hero .sub,.hero .cta-row{position:relative;z-index:1}
+.hero-geo{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;will-change:transform}
+.hero-geo-in{width:min(1000px,160vw);aspect-ratio:1;animation:heroBreathe 8s ease-in-out infinite alternate}
+.hero-geo-in svg{width:100%;height:100%;display:block}
+.hero-geo-ring{fill:none;stroke:rgba(255,255,255,.09);stroke-width:.32}
+.hero-geo-ring2{fill:none;stroke:rgba(255,255,255,.055);stroke-width:.32}
+.hero-geo-diamond{fill:none;stroke:rgba(255,255,255,.08);stroke-width:.32;transform-box:fill-box;transform-origin:center;animation:heroSpin 90s linear infinite}
+@keyframes heroBreathe{from{transform:scale(1);opacity:.8}to{transform:scale(1.035);opacity:1}}
+@keyframes heroSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   .hero h1{margin:0;font-size:clamp(52px,9.6vw,92px);font-weight:800;letter-spacing:.004em;line-height:1.06}
   .hero .sub{margin:20px auto 0;max-width:520px;font-size:clamp(18px,2.6vw,21px);line-height:1.45;color:var(--muted);font-weight:500;letter-spacing:-.006em}
   .hero .sub b{color:var(--text);font-weight:600}
@@ -254,7 +265,8 @@
 
   /* ---------- PROJECTS ---------- */
   .projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .proj{border-radius:24px;overflow:hidden;background:var(--gray);display:flex;flex-direction:column}
+  .proj{border-radius:24px;overflow:hidden;background:var(--gray);border:1px solid var(--hairline);display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 640px;transition:transform .35s var(--ease)}
+.proj:hover{transform:translateY(-4px)}
   .proj-cover{position:relative;aspect-ratio:1200/630;overflow:hidden;background:var(--gray2)}
   .proj-cover img{width:100%;height:100%;display:block;object-fit:cover}
   .proj-icon{width:26px;height:26px;border-radius:7px;vertical-align:-6px;margin-right:8px}
@@ -350,18 +362,18 @@
 body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
 
 /* ---------- LIQUID TAB BAR ---------- */
-.liquid-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;width:min(560px,calc(100vw - 28px));height:94px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+.liquid-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;width:min(500px,calc(100vw - 28px));height:80px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
 .liquid-bar.dragging{cursor:grabbing;}
-.liquid-glow{position:absolute;left:50%;bottom:-46px;width:62%;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at center,var(--text) 0%,rgba(0,0,0,0) 68%);filter:blur(22px);pointer-events:none;transition:opacity .25s ease;opacity:.3;}
+.liquid-glow{position:absolute;left:50%;bottom:-46px;width:62%;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse at center,var(--text) 0%,rgba(0,0,0,0) 62%);pointer-events:none;transition:opacity .25s ease;opacity:.3;}
 .liquid-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 32px rgba(0,0,0,.35));pointer-events:none;}
 #liquidBarPath{fill:var(--gray);stroke:var(--hairline);stroke-width:1;}
 .liquid-tab{position:absolute;top:0;height:100%;width:20%;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer;color:var(--muted);}
 .liquid-tab:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-6px;border-radius:18px;}
-.liquid-icon{position:absolute;top:11px;left:50%;width:25px;height:25px;transform:translate(-50%,-50%);pointer-events:none;color:var(--muted);}
+.liquid-icon{position:absolute;top:12px;left:50%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;color:var(--muted);}
 .liquid-icon svg{width:100%;height:100%;display:block;}
-.liquid-label{position:absolute;top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--text);white-space:nowrap;pointer-events:none;}
-.liquid-bead{position:absolute;top:0;left:0;width:clamp(54px,15vw,64px);height:clamp(54px,15vw,64px);border-radius:50%;background:var(--text);box-shadow:0 0 26px rgba(128,128,128,.42),0 10px 26px rgba(0,0,0,.55),inset 0 -3px 8px rgba(0,0,0,.14);display:grid;place-items:center;pointer-events:none;will-change:transform;z-index:3;}
-.liquid-bead-icon{width:27px;height:27px;color:var(--bg);display:grid;place-items:center;}
+.liquid-label{position:absolute;top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--text);white-space:nowrap;pointer-events:none;}
+.liquid-bead{position:absolute;top:0;left:0;width:clamp(46px,13vw,54px);height:clamp(46px,13vw,54px);border-radius:50%;background:var(--text);box-shadow:0 0 26px rgba(128,128,128,.42),0 10px 26px rgba(0,0,0,.55),inset 0 -3px 8px rgba(0,0,0,.14);display:grid;place-items:center;pointer-events:none;will-change:transform;z-index:3;}
+.liquid-bead-icon{width:22px;height:22px;color:var(--bg);display:grid;place-items:center;}
 .liquid-bead-icon svg{width:100%;height:100%;display:block;}
 
 /* ---------- HELLO INTRO ---------- */
@@ -372,7 +384,6 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
 @keyframes introHalo{from{opacity:.45;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 .intro-overlay.leaving{opacity:0;}
 .intro-overlay.leaving .intro-stage{opacity:0;}
-.intro-overlay.gone{display:none;}
 .intro-stage{position:relative;width:5.75em;max-width:94vw;padding:.18em .28em;font-family:"Poppins","Inter",system-ui,sans-serif;font-size:clamp(44px,12.5vw,118px);font-weight:800;line-height:1.12;letter-spacing:-.025em;color:#fff;user-select:none;transition:transform .85s cubic-bezier(.76,0,.24,1),opacity .55s ease;}
 .intro-line{display:flex;align-items:baseline;min-height:1.12em;white-space:nowrap;}
 .intro-ch{display:inline-block;white-space:pre;animation:introChIn .38s cubic-bezier(.2,.9,.25,1.25) both;}
@@ -411,6 +422,7 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
   .pill,.pill::before{animation:none;}
   .services .build-card,.services .build-card::before{animation:none;}
   .intro-dot.on{transform:scale(1);}
+  .hero-geo-in,.hero-geo-diamond,.contact-row .ci,.contact-form.sending .cf-plane{animation:none;}
 }
 
 /* ---------- PROGRESS / BACK-TO-TOP ---------- */
@@ -485,6 +497,28 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
 .contact-row a.v{color:#fff;}
 .contact-row a.v:hover{text-decoration:none;}
 .contact-card{padding:12px;}
+.contact-form{margin-top:14px;background:var(--gray);border:1px solid var(--hairline);border-radius:var(--radius);padding:22px 22px 20px}
+.cf-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.cf-head h3{margin:0;font-size:19px;font-weight:700}
+.cf-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--hairline);background:rgba(255,255,255,.04);color:var(--text)}
+.cf-icon svg{width:17px;height:17px}
+.cf-field{display:block;margin-bottom:14px}
+.cf-field>span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.cf-field input,.cf-field textarea{width:100%;box-sizing:border-box;background:#0b0b0b;border:1px solid var(--hairline);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:11px 13px;transition:border-color .2s ease}
+.cf-field input:focus,.cf-field textarea:focus{outline:none;border-color:rgba(255,255,255,.45)}
+.cf-field textarea{resize:vertical;min-height:96px}
+.cf-send{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:inherit}
+.cf-plane{display:inline-flex;width:16px;height:16px}
+.cf-plane svg{width:100%;height:100%;display:block}
+.contact-form.sending .cf-plane{animation:cfFly .9s ease-in-out}
+@keyframes cfFly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(16px,-12px) rotate(14deg);opacity:0}}
+.cf-note{margin:12px 0 0;font-size:14px;color:var(--muted);min-height:20px;text-align:center}
+.contact-row .ci{animation:ciFloat 3.4s ease-in-out infinite alternate}
+.contact-row:nth-child(2) .ci{animation-delay:.5s}
+.contact-row:nth-child(3) .ci{animation-delay:1s}
+.contact-row:nth-child(4) .ci{animation-delay:1.5s}
+.contact-row:nth-child(5) .ci{animation-delay:2s}
+@keyframes ciFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.06)}}
 
 /* ===== AURORA ON LINK BUTTONS — transform spin (added 2026-12-15) =====
    Chrome does not animate a registered custom property inside
@@ -1132,6 +1166,7 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
 <div class="wrap" id="top">
   <!-- HERO -->
   <div class="hero">
+    <div class="hero-geo" aria-hidden="true"><div class="hero-geo-in"><svg viewBox="0 0 100 100"><circle class="hero-geo-ring" cx="50" cy="50" r="48"/><circle class="hero-geo-ring2" cx="50" cy="50" r="36"/><circle class="hero-geo-ring2" cx="50" cy="50" r="24"/><polygon class="hero-geo-diamond" points="50,32 68,50 50,68 32,50"/></svg></div></div>
     <h1>diyako hunter</h1>
     <p class="sub">Turning curiosity into code.</p>
     <div class="cta-row">
@@ -1143,12 +1178,13 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
   <!-- PROJECTS -->
   <section id="projects">
     <div class="sec-head reveal"><h2 class="title">Projects</h2></div>
+    <p class="lead reveal">10 tools and sites I built and shipped — most of them open source.</p>
     <a class="sec-more chev reveal" href="https://github.com/D1YAK0" target="_blank" rel="noopener">See everything on GitHub</a>
 
     <div class="projects stagger">
       <article class="proj reveal in">
         <div class="proj-cover">
-          <img src="https://mrtinmlr.github.io/assets/covers/promply.jpg" srcset="https://mrtinmlr.github.io/assets/covers/promply-736.jpg 736w, https://mrtinmlr.github.io/assets/covers/promply-1024.jpg 1024w, https://mrtinmlr.github.io/assets/covers/promply.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 44px), 482px" alt="Screenshot of the Promply homepage" width="1200" height="630" fetchpriority="high" />
+          <img src="https://mrtinmlr.github.io/assets/covers/promply.jpg" srcset="https://mrtinmlr.github.io/assets/covers/promply-736.jpg 736w, https://mrtinmlr.github.io/assets/covers/promply-1024.jpg 1024w, https://mrtinmlr.github.io/assets/covers/promply.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 44px), 482px" alt="Screenshot of the Promply homepage" width="1200" height="630" fetchpriority="high" decoding="async" />
         </div>
         <div class="proj-body">
           <h3><img class="proj-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAfJ0lEQVR4nO2deZBnWVXnP+cu773f+y251L509UbTTTeNoAwxwYhNM8jSgoGjVYbjAjMC4TKLoox/jDNZpRMzEQMjCoMOaMdAY6BmKWgHjDpiNCjiRisNTWPTNHRT1V2VlXv+trfce8/8kdWIqMPSmcVWn4hf/n6REXl/953vPefee857N+Eyl7nMZS5zmctc5jKXucxlLnOZryfky92BfwRR1e1PJ0/ubB9PnlQAEQHQHW37qxkF0YUFo7poVXXXB4YqctddC051wVyK7/vH+IrwAF1ctObEifjZw1F//0NdsvUO47Eb21q6lExCMNhGAKZMMKNkACg61FVlC0CNSdraNN+zafJYY3mmOozadTOJ/GB7ZnDT9NgzZfp3+qCLlpMfVTl1Kl2CS/4MX1YBtkeeILIdCh5aXLxxz6H8RK5rz0jnHz4oTd0jaS5pWxpFRWM0mgLxYogyQEJErFjnDCqqggQVVZt5olPaLJF3csVlMahvIW1q7pdj270/VOG366Ub7z70A88fb/dp0cLxJCKXJDy5S/El/xC6sGBEJAGM3rX4AtOs/4jkjzy3GMx0qIaEyQWaC5vkbcKgoJEUIxoikoQMUBGSKMaA2oSagLeOiBKN4ooMZwVjFdvNYbZAY8AZg5nrwezgtjA2P16UH/zI+BO/fuf6w8XbRF5yP4DqghHZfW/4sniAHl+0cvpEXP7t9x/uVvf9tAtbP+x9ot44r6mXB184mo88KHYSsZqgDTiFuqpIKYrBggqKIpnBWUdMDYkWl2VojERRXJmhLiKgKQcz10UkEVOEfq460yXt6ZlOf96y/xDNht3YGs++/m/+svPzz/qRF60vLi7aEydOxN20xSUXQBcXrZw4ETfveOczOzJ6ix8vXVe1K9GqpPqRFSPzudiuJ977MJkYRBRplVQnmqpBVLFYQFArGG8QZ2jbCiMJiyGlgFhBOw5TCJaWmCfa3GJswjqLljnsnyVdewipY1KTVA7M+bx/jOknzd0bj1Y/cPjED963255wSQV4zPjDN/zu8Tw9+mbfa2YnDz3aWoINqxdIBLKj8xBq9OwarpXtkBMi2kTqOmCSxVmHqgGbMPbiiLYKVrAREoFkGiTz2MIRXA1dB46LIQh0voM+6RixzGFa4wYlpsi1XVmPZW+QNfnBT2+MB9974Ftf+v7H+r0bNrlkAuiCGjklafja3/vujOW3ysaZPLnU6nBobdOQVteJhaImIkawQaCOaAwwbjHVduwPSRCfIUbQFJA2bI94UbR02NxBCkQTsN4gWaSdd9i9A9Qk2rUNnCrmqn3Y64/SrG+hTYuI4Ga66HCKphSKPf2skbml6fTgi2e/81//5W6JYHa6wX8IXVgwckrS8s/+4XNka+1XzMpKnlaqdvTJFdsMI2lLYN1ilsCuWmScY25+BnrFUWJVk4YJ3RKYWnzjYBSwrcVOLWwJZujwY4vZrIgbU0wQrHg0QYwRJw4jFjM3QGZnSFkHe+QQqUnI0hB3bgu/OkGXR5jVCWZ55Kr7z7V+bflAkS78xvnbb79GTpyIurCw4/ba9VXQYyP/7H+974mdpft+rdi60GvCNFBhMxV8bwaGU/TCKraXE1ODzHpoIE4DYQTZKGE0I1WCGgNFSZoocVgj4rDWEDVA0G1jk6OqpBhIucNpB506UmdA9oS9xPGUOBV0aYwZCWEzorEhKyKaEjqtkJmurcJW0zlsr+709/yS3qXfxntPJgWRHdxB77YHCJxEVW25dPYXspXh/jSOrUwLY8aerO5ibBd1OaIGVofIZoVdGpN+94NwzzK53Qt+jtTk1KZADxxAOwVp0qIREgJ5TsQTYxe0QwhCai1OSmwqaaeO6WokjDPMtddhDxwhfOQC8okx6VyN1BZfecxaQDYC2lhSBbpeu/bMejuIm89be/COH5dTpxILO7tr3lUP0AUVOSVpY/35PzRYa15QT0Nr84HFRBITiAbObNE8/Ai+UWgS5IZUR2Tc4BW0AOmVmL0emyKSZejGCFpFMeRFhyQGow6sITQJjQmTCck5RBLaJsxcH/Fd2r86Ax7U5tTLG5gYsClgTbHdZoLkLUYczgKjZKbTB5M92nnV0uK9b5MTcn47pO7MymjXBFBVEZGkb9KZjfe8+1XthQuaciRstGQmoAaSMTAM+HXAOogdYuEhBHzdIklgImiTqK/rY/KM8NASZgSkAmMNmhzEhHUGJJG8RY0hZR7tldB3mIGS9zqMH1ml+dSj+KsPkh06TEo56dwqaTQhNQ3OeFIAdQJRiKKoJInOxhmJB9dX/urVwE/spJ12zwNOIoBufeBPXzlzduu6ZmOrzbq5JfO00xFxzpMd24NVaFYqzMYW1Nt/Ki4j1ZaUwPiMmCxWepisADdNLm9UO2CNJcZIsi0mF5yDREvbdfSO7EEHOanMJY1Hkh4aidsaIVVGOl+heyxg8L6P2gxipA2KxoCPjhQjOIudK0gU0p5b1aJffu/yG+7+H/Jvv+nRiwPscc8FuyKAsh169E4t11//ju9pV0ZIEhEakkbMoIfZO0CDIiag3R6yOiFEsFJiqqQhBbHeYGZ7mPmCEFPUNtlyfs4xbcBYSAmnAYjQ85AFspmc7Lq9qFXM1hj91Aphc6zeuUDKDThx+QwaStqRhTFkeUmzMSVNA1a20xUYgZmcMM0wm8aErWHMj4QDU3/uxcCbOHHabH/x42N3PGAB4RTa3vmxp/iV6klxWqkpnBHniHkGSWjveRTTJMyhEl/0iNmQ5BQ36NJsTsW7Elt4tOO0TVa9Dnwz6KVhr/ogk+p8iinGNiSxHiskSp+Yz0127b5MSyfh/Bptazs2zO43xcwTsq7riB9jmipo8CacHVO4vdR1RNSSJjVuYjBJMS4nOgghx9Q5aRIh82r8hHxu+n13Ldx1OyefHXdiF7U7Aty33bXR0uQ5s21RTENsY43FWrRWtKrQB1eweYY6haMd9Jqj+I5HphW+LImTmhhUHd64YkZGc3vf43z2MxtXH/jgsZ985nYq+fMFAFU597bz5dyD9x5Zn3z6Ffns/MtK0+ydfuJsiJtT03b72M6AdHYdVwmmAkkQpEW8w9AgtaBikL41ca1Scc03PqGbbhKRex5bYj8eU+24AIqKnDZRVc3ai/7yOXEa8L5EBGKVaM9dIKSGNs+IMdI5t0GbBTpPvxZJgenWCFe3aB3Veg/zh9o4M/sf597ykp97LHuqn2cHb0Avlr30EIyBjwOvXn7bX/yKLq38YneQnmOa86FZm5jCFQQxtHWDm4KEgqiKzy0uCaE2uE6GURG2qlCURVn0/D8D7uG+04/bB3Z+H6AXf7xu+UCW4lPUQ/DWtEZQhKjKpA6MkiH6Pmn/AbLZ/ei9y4R7lsgmHiYgycLMQVvtmXtF+fbveC2C6vFFq/ztOlz+9qWPvQASiD72Ut2utC3c5fZ9/zPuH37oad8+NXv/MHf7XDYqklkBzyyWWbQtSVMLjYMmJ05ybFXAhqFeUdI0wzSGYuq/EYAbP/oVOAlfXP1sPrB1OFuvBlpHNVlGCpEwnNJEw9haqhTJmkRHSyT0ac+MkBCxBzpYX0TvvK+yuTfP3PGSO/SWuxzvI8rpz5+L+Xu71M/Ufk8lPa5WflXGD/7ge773UDV6fx6ra5r1TZWoYqRLigYiSBQUh+JIjRJigCIDkwlbFdGOrwLg1KnHLcCOe8Dpx9xyvZmPwybTSrSZesl0BsYZzTSjaXOc6WqSnOG5MawkYpVB60hTlJS71mTDslO8QVFh/7IKj3/JJ6cl3rWw4K69/blLTWVfZ9QaImqCIsFAzJDgIWSk2qDBkTTHmD42dkhTB5WQjZojuqBOQD/bI78UdlyA4xffQx16RkshzambdGmbHCtdxJY0piBoLiod7ezdz3hzTNSkZAVprJqlXELW+9hHy6s/Loh+ISP/C+XZkBSVjX3mnWttWje1c7olKhtgtQBXoMmRWofYLpLNIW6OmGZAZ2DdI+tZb+Ohjd5O9GfXckGlywuRgpgytDWkBtQ4Uua19U7X6oYKIw7PcDRmvakYTlt1MVPRklT2H3ry6Sc3n2/C/WJ5LIVw1S9//7nY9N+X6QBT51Fil9h6QsqhmIHeHtQOaCtHjB7XHaBYqTamtCMdpHrlCLC95H4c7JoAsRFphxWhCoh0CCPVlDqI9sSmjmSuR5Cc9Y0piZI6FUymQpgkaAXJ863tlhZ2vmZxy0mLgtK5j7Qd+9vWASUpZqTosZ15CNt7gDiuaFY2SBsNshViVtlB3rgrgc8sub9UdkGA7SCUhta40IXU11R3wM9JSgXWDLTF61gcS23UR9rIyBRaFAfEub40URQKYnDj7fZO7ngP3/vYh5iNqB2SSknJY20HyIitR8seZmYGUk5TZYSJR8eZmKpMeTXATH0f4L0X3vu4BNi1XFC3d8Coz0hlgBgRGkJrGNcbMk2OCo8FcVhshNIZjMnwZQFzM6Tcb29wFoBTO9u3Z198zxrTo3Gk4FSTUIVASGC9R+rIeDJmHBTVjJ5YvOkTakFqT1WZbCf6snvJOGeNkGN8rsxazNYWhEg/WQ6oZcVOCSmARrz128s/YzHkohOLame7bztsfEWF9xExPwva+wZtalJQicHQGktIihOLGylxYphGoTEJkRyXhBQitg3bdegdYPfmgMlUQ5tIw6nI0iamVZqgkCx77RwHZC9dPyCpwYeuDDqH6fQOkAbzcOUV2H0zBbDtATvKSRFE9WVLh0nuWY2KGjMwyXhCghAFn80RTJ8tzVhPhrUQ2dLEJoZWOxKSJy/9EODZ+5/9uJbHu1qQCaFlWlVkzmA1p2BA6ILrOmRjjanWWCmZ9XsZ7NlDJRvY6+dJ1+yjzdd2Z3Acv0k4DcOHtm7rrZuBNj7UMTO1dAgkfO6pNeP8cMzZUFGJoSs9GkpGZOoobAiunoT2HACnH195ctcEsIIGBHWeiYnU4yHGGuYOHMTvcQRtmVtOJIe6bk/CsYxs70FS7anvr4iHzI4LsMCC4fRx1Xs1W/m+u19RDgN1MAxDA65HUZQM25rNyZhN0zLVyEQM0VqscdpT1TnXEZuVQ8zepZ3o064J0ESL4pjELdkMFWoEr47BJCBiKa86hLddJksTka7DP2sOiUJ714i87jDpXhxZOzgHnLzl2UbeJ2HtJ8+8an5NnjGtYqikMI3xCFDXE1a0Zc1FGjFASUOiAVDBpFwbLZh0ZPng7xWPXFyAfmV6ABGZThMhqiZntFUVo1aqjQY/cvSuNXCVxaw5+lfMET7SUp1JuAsJ03GYkT7u1MNj6IIa3nW3lfc9vb3wLx/9FvnQ1k9Xy+MUyUSMQSSxEiuCwAUVVhtD2R2w/9BRVj59FtWEsT3xposJBcm1nxAjraLyeFMkuyZAimDxJO0SUoUg6kwmiCW2wuant+i/sEs8ZBjd25A9YhmuRtXWp6wLYWD+vxemqFws/HCa7fzTcY7/3b85jnAa5JREIG2euHBbur++3Z9ru22wQaQ0McFamLImBROUdWvZNMpWpaydWyLg1ONETYnGAuP7pG74m4vjXvhK9YAItMbQWk9NkEaihJSwKLMdh5EIbWRwuOTT71rD+R6TZJi0QfpVhIZ/sNCxnfw6bQSJnPo8F396+616WXXd5gPDH9J7mh+xD08KazqhBTNNiS1pGKE0xum6NqyaVsappkkBH4WBeHHGUQuEkJlmrsQdTh/kQ3xG4MfDrgnQ4lmXlhVNjMQhWJw66mTRwpJiyYV3T8mJHHzqHjaWKjhnRTVJFHDy9437WS4fhwu6f+PDq9e4kS07eBdSSI03rXoCGiSrfWaq5hqzzreM/mjtRTMbZm5jNFJJRN8fmGl0PBA3qY1VtC+ThGworAVLLUJFSykFnbxPO4WcXopuj6338GjnqvBHAJz+hwfJF8OuCTDWJEOBZaImEofzvhxyHVSV5bZl/ZyyVidcgG8YBLxTgkCWF2rEYlTGAKcvJuMeM/7HP675/I+t/1T7jgsv7W+2R6WWbHuCVLwxam2mKSY0VsYHR1srW+2IzRhb652Z6e+TtSawHC3LCUaisiefRfDUkzWqNGVkFSMdKs30/ERl1syS0kDLoitSTN554BcPnF9k0QryFVqUB6IYHSXYiEnEqrTOYDsZ59ohH9xYZ6oCYum6Lv2zNYezgjpN6YvDeVjVagW2M0u6oIZT6INv0pneS9ffPjhT3FattWw1TZpIm1JCNSa8L8RIIoSAphCddbpugm46Mfvzge3agjNNYtImllDWbcGmTKhCQyeViPZAwGoHJx5RsE5IyZAUK71x09+f37F9hcf/P1f/hbOrk7DiseRMCXLfaMJHphUbtKxoIMRI4QvmJLBuStpaMK3h2sM5f23+hnevfGgD4M3cbV556psCCuU3r/5S8WB+26PLq3XrxS6naLZEqFHJs4wsc2xWQ6JAkXUAIxOs6ZCR/AxrIfKJ6Sp5lnPBBD7dVrRWGNfCt35ryTWu5N1/kLFFQ6sJSYLPS0KtsVcOfOdw/Z6DLy/vXvi/C+a7d2D0w65Owq1gPI3JGRHYkJaVWGsL4r0nWM8EcFYZpkQ7Vq72ff7I/DFvXP19+vnh9jONqbD2Led/Pnug+z1nVzebZZn6BkPjDOsxUAvM2IKqjaypoVbwIUpmFauFXpuXot2M9WnNsPacSS3ntGF0cV6yNqPuNqgpmKqhsglVi3O5DmvR2dCVwWwY7bku/yk5IVEX1Jw6tTMblB0X4LFFQQUMkzIyOZsmskXDmFaqGCjEghWquqGICckS1+/r8GH7AV7z6BuJaR/7+ldGRY0g7XfcUv3nrQfDv3vwwrkQHW5sLJMQSc4ztpZpjDxabTBVcHmPGJQ575gpewwnwsfqoC1RNozlU9GwTqv4HrkxMqynBNvyjnfVJBrWqTRGp4XPhSRio43XzHezA0fGbzm2mN+rPP5bUT6b3fMAa3UiwgTLhrWsR6FKOUE9VauQlFK6WPGghvv6H+K/n/kFzjcbXJs/gWlMIki679bzrzjzQH3qgXObYcuLtGKIGCpj2YgtZJZaE1Mj9Io+ITlCUvbP9dmoLWfaESoq440OTgQpO9jopG4jlYtMrWEUFSTQRt1OkKsxLggdX8ZjYrIDB5Y//MRn7PuZhT9Xww4/3L2LyThD4zxjaRilwDQpM72MrHCcWanIvCVvco7lJSt7PsbtD7+GC9Umpd2HpD5bVVyvvk1vu/tD669/8PxKXJYoY+ekiYmUEjbvUKuy2gzBlOR+RnEZ03Et3ufEjmW1qhnRyqDssYlSNQ3GJLA5dWgZtkp0OdEkQkwIQketeOcxuHTYi7vpMFtHj5pXDt4gyxdvxPrqEKC1ibGN1AaSOFQTmS9QUXJXUkbh6rxHc+Bj/OrS61ip1umaQ1hm7LAd88KZZ734jz9cveiBR7TY8GUcmiTrdU1Uo8576ZqMUROpYkZuC9rKylaVyF1H57pWio4iQ0e/O6Ah8mg1Qo3Rpk3ENBWMQ8WTEJoUUUkYK5AM1mRpX6c0Nx+epKNXVC+//vf2//nicbUXd9Q7yu4JYJDWBKYpME0RNZalLcUbR5EsV+YOv/8j/NbS/+T8ZJmu2YNlhjomubo3n47ITf/qo+cCqybFkTjZ0ojLeggiTYwaG0OVMrFZhreOK464i7eViNx8EyxttESfqfWGc5tDthzStA0Rj3EZpIi3koxx4tSJGNSKoSM2HHGSPW3fJF19LT/8tDv3n148vmhPnN5548PuJuMwxtB6QwoO0YSznhLDVV2P7r2f33z0dpYmG3TMHkRniOo43B1wy4FbeWS5E9e1ocpFVsOURmAgOfvKkqqqGNYVLs8YlAVXHnE423L+wlizIpOPPuRZ3YRR1Yoa0Tbz0tRoi6o4Y1rV7VslUzIeUqdTYmIga1O8Os/zm480W9cc03/z9Dtn3rbIoj2xg7fFfC67JoC3qIqihSdrhToEutZwfaegmP8Ev/7QHazXY0qzDysFIRXsyQc8f99tTNav49GqkWCSTkPUIYh1hs3Q0FfD4cNd2dhomZ8X9h2wLC03fOwsTBqPzSNlKVSTDOsDeJV6nGhbJc86GGu3y4maiG3EioGY4qyQPWUut1ceHt179c32h5721pk/ueuWu9yt77s17JaNYDc9IAHGoEawTug7m67NnMlmHuDtj7yd1bqmY+dJyZHUMJ+XvODIbVSb13N+DGPZftpdo9NMEFTxRphOHcvnA4f3ZlxxsMNkEqjGBpxBcZIQWqnp7qs1TmHSZrTRS5mJGI+E0OLEqIjVrsl0TtRf1fEcnW22rts//V/f/NzZ/yanZENRI++TXTU+7GZFLBpEDC63NMMmPaGTOzPzEL9+5nfS6hQKewTFgAY6vuWZR15A2HwSZ0eRsai2bVJrMAahdIU6a0SCMoPhqixy1SDj3KenfPKCaMxd6lhHTJY2JiYbDg2RPBMEtgUUiE0gV5HZInczCIc6if17q/HBuXDHVQfrX77pt+b+mj+BxeOLVnYp5n8uuyaASDLiHFJX6Zquy47N1/f/2qf+7OBkOjsz4/enqEqTxuR+k1uPPZdOcyOPjISpCCoqWe4li0JXrMyIpZ+g23EcNPCkfYJpWpoqauh3ZGPovPVC8koSUGcgCjZt/y72wDtHmWUURUJlsjzn0737BvreK643p6+/vfgYwCKL9jjH06UyPuymAB1MIXW62ZbZ0cPT91bl+qvj/Yfu7DtmYpqqyppYU3HLkWczp0/n4WGD+JYejgM9R88n6jpi0hY+q3FZRcU6Z4xyXlvG9YaOpRVr9+g3Xn/DncUeHdvW2CxmYi2iKeJclmLeMJI0mqmKpa41K3k/fjTv6/03vGX2YRFR3g+LqD0OuhPZzS+WHRfgsRxhJ6HP6JVmYzD8wDc8Y+a7Xv/HZwdlZ29/NA6gDUkaXnDFs+jbp7E+jOwpDNiIcxXD6gIPbD3EZtxkK65TDTeZxA3ixbJhkKgp1Wlg+n4un3n1ax659bVf9P70rRcNv4Duxvr+C2XXckFyZDLOe+M/e6LTfzHzxtnVt/7zTx2754wK1DQ0PP/Kp3Nz9wY+WUekrFnaWmc5jFirLjCKq0yZpKTJJI2IcQgliMeJwUAa2J6/Yn5w8j0rr3ztcV20ADd+bkkSuO9vy5WfGR0fvRE9dQo9sV1V+7Kya4d1fPz/aN68EH2ySKOovPmFZ578+39a/+m5rXPdb7t+Jt7Qu1Y+fCHyyVHFJ4dbbIQtIgFjVZEhQlAx3jSx1qQjiWlNrVVJqnEgpT80617/B6sv/fcxfaeFxYsPxXz1sWtzwBNvkxpg8bhaOS3xjfV5ifEsz7t5Lwf9Ud7xwIjzdUnSDsGm1LEloa1EmRJVRAmSomgmPaKWaiXHGRd7ceD39dPb3nXhlh8T+YSBk1+1xofdPqoAlZMX7xw7t3lWb71uHhcP8eefqllvcxRR761YLUiqQCKloSRRFIHtQ7HIXV9S6MdB6mWHZ/Udiz96w8u3j51U/Wo2PuzyYR2C6MmL93Y+ZX6PvcIfkZUR5HM5Zd9SFkhWqoYUpa4mREnSilM1WTKmmySWYqQnqnviPntldsP83Htufd4NL5dT0iywIF/txodLeGjfNfv3mXvOJ1kNluUKJMDB/cqnz1fSNK2KEUKKWFMIKRdnM6z3kDTup8yefKS654XPOviy594h68dRe+rLsGTcDS6ZACm2WidDrZ6gYG1Dv4TMefXOSXINqTYQUWsR7woEEw9E528+1nz8ebfOvuTWN8kjx1m0p79GjA+XUgAjJlohWkOUiDeWfp70xiuE0QNJR2owmSFXh5BhrY0HrPNPOdB88p88ffY7b32TPHSxRPk1Y3y4REeWAUhCoiBViFqHQNVaqsrJoT1ImQfqGIgxpU6RifU2HfHOP+vY9Nwzn1Z9z4t/Ve5dPK5W2Lla7FcKl8wDnEEDpDaqNAhVSnzkocTDyzXRG9Fo6fiMLJL2uuieeojVpz/Bf9ctvzbzF4vHddcKIl9uLl0IcsGGZExQo1GsDutGmpa03Ijs6SFXzhUUuWqnNvamvWxdd2X8rlt+q/+BRb52jQ+XUACjYq0TUWMU0JgkRSJiBW8tR+diOpA7u9dKdePV4Qefe3rw3kXUnvgai/mfy6WbA4ogmRdxxohaNUYszljEiiTrNI2tHDXSPvGK6hXPPT34zYVb7nJf68aHS+gBRaZaFEpRRrVR1BmDWOiWLs1LNE/ek6WDR+MPvOCd879x1y3qbr0E1aivBC6ZByTRmHtSJ1MxIlJmznRyR6+qedrsxFx71fqPfvvvlL+xcMtdXzfGh0voAS0tRd6lm+fkPuC11YGBp8533DXH+IkXvWPuzYvH1R4/TfwyZ4gvKZdMAO89LgVM29DPLB2b9KkDddde0fynF90593MXjZ924liaryYu3T4gquYJekk5iKYb9xb+qoPD1zz/ztn/8vVqfLiU/0HDQy8v9KB18Yb9xh/eO3zdLb8z+x8WVM3Xq/HhEgrQeJ/mXIj/dH+nMy6Hr//m35591QJqTm4Xw78ujQ+XMgT1Gu1c4Xpxa+X2p/7vvT+uosLXufHhUghw8VHSqr90RsqDx5+0eegdiKSdeMj5Ml8ij/egu8t8SagsHld72fiXucxlLnOZy1zmMpe5zGUuc5nLfD3z/wDwJq7qNKbVuQAAAABJRU5ErkJggg==" alt="Promply logo" width="26" height="26" />Promply</h3><p class="tagline">Never lose a good prompt again.</p>
@@ -1159,102 +1195,102 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1482652567/c22efe53-f2f1-4e37-870c-14efae3204ee" alt="seo-tool" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1482652567/c22efe53-f2f1-4e37-870c-14efae3204ee" alt="seo-tool" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>seo-tool</h3><p class="tagline">Score any page’s SEO.</p>
           <p>Paste in HTML and get a 0–100 SEO score with concrete fixes. Runs entirely in the browser, nothing leaves your device.</p>
           <ul class="mini-tags"><li>Open Source</li><li>JavaScript</li><li>SEO</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-tool" target="_blank" rel="noopener" aria-label="seo-tool source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-tool" target="_blank" rel="noopener" aria-label="seo-tool source code on GitHub">View</a></div>
         </div>
       </article>
       
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1491821078/140b77d2-0e01-4c83-86d4-23aacdf1bd5c" alt="seo-link-checker" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1491821078/140b77d2-0e01-4c83-86d4-23aacdf1bd5c" alt="seo-link-checker" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>seo-link-checker</h3><p class="tagline">Find broken links. No server needed.</p>
           <p>Find broken links on any page. No server needed: paste HTML, a page URL, or a sitemap and get a full report with a CSV export.</p>
           <ul class="mini-tags"><li>Open Source</li><li>JavaScript</li><li>SEO</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-link-checker" target="_blank" rel="noopener" aria-label="seo-link-checker source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-link-checker" target="_blank" rel="noopener" aria-label="seo-link-checker source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1491821739/f9b0bf2c-7a9c-40ee-a2c7-035d502396d8" alt="seo-serp-preview" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1491821739/f9b0bf2c-7a9c-40ee-a2c7-035d502396d8" alt="seo-serp-preview" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>seo-serp-preview</h3><p class="tagline">See your page before Google does.</p>
           <p>See exactly how your page appears in Google search results and on social media before you publish it.</p>
           <ul class="mini-tags"><li>Open Source</li><li>JavaScript</li><li>SEO</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-serp-preview" target="_blank" rel="noopener" aria-label="seo-serp-preview source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/seo-serp-preview" target="_blank" rel="noopener" aria-label="seo-serp-preview source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://d1yak0.github.io/contact-form-server/banner.jpg" alt="contact-form-server" width="1200" height="630" loading="lazy" />
+          <img src="https://d1yak0.github.io/contact-form-server/banner.jpg" alt="contact-form-server" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>contact-form-server</h3><p class="tagline">The back-end for static sites.</p>
           <p>One file, zero dependencies. Point any static form at it and messages arrive, with honeypot and fill-time spam checks, per-IP rate limiting, and a simple admin inbox.</p>
           <ul class="mini-tags"><li>Open Source</li><li>Node.js</li><li>Zero dependencies</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/contact-form-server" target="_blank" rel="noopener" aria-label="contact-form-server source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/contact-form-server" target="_blank" rel="noopener" aria-label="contact-form-server source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1475973702/2a369bb4-4d17-45e8-9d24-fe887235f5d7" alt="form-keeper" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1475973702/2a369bb4-4d17-45e8-9d24-fe887235f5d7" alt="form-keeper" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>form-keeper</h3><p class="tagline">Never lose a form draft again.</p>
           <p>Autosave form drafts and queue offline form POSTs, then replay them on reconnect. Zero dependencies, 30 KB min.</p>
           <ul class="mini-tags"><li>Open Source</li><li>JavaScript</li><li>Zero dependencies</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/form-keeper" target="_blank" rel="noopener" aria-label="form-keeper source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/form-keeper" target="_blank" rel="noopener" aria-label="form-keeper source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1483778651/18e68da6-6c8d-4ad1-ba1f-7305b4a16d9f" alt="scroll-keeper" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1483778651/18e68da6-6c8d-4ad1-ba1f-7305b4a16d9f" alt="scroll-keeper" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>scroll-keeper</h3><p class="tagline">Never lose your place.</p>
           <p>A tiny library with no dependencies that remembers where you stopped scrolling and takes you back there.</p>
           <ul class="mini-tags"><li>Open Source</li><li>HTML</li><li>JavaScript</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/scroll-keeper" target="_blank" rel="noopener" aria-label="scroll-keeper source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/scroll-keeper" target="_blank" rel="noopener" aria-label="scroll-keeper source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1482063819/c7f9f7ae-74a3-46c2-8611-26682f293c8b" alt="page-guard" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1482063819/c7f9f7ae-74a3-46c2-8611-26682f293c8b" alt="page-guard" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>page-guard</h3><p class="tagline">Is this page healthy?</p>
           <p>Live page-health guard for the web — 19 checks (a11y, SEO, performance, links, security), auto-fixes safe issues and scores your page 0–100. Zero dependencies.</p>
           <ul class="mini-tags"><li>Open Source</li><li>HTML</li><li>JavaScript</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/page-guard" target="_blank" rel="noopener" aria-label="page-guard source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/page-guard" target="_blank" rel="noopener" aria-label="page-guard source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1481342973/b1f0e26e-5dae-4305-847a-b7405d1ad4ff" alt="toastlet" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1481342973/b1f0e26e-5dae-4305-847a-b7405d1ad4ff" alt="toastlet" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>toastlet</h3><p class="tagline">Tiny toasts, zero fuss.</p>
           <p>Tiny toast notifications for the web. Zero dependencies, custom colors, dark/light themes.</p>
           <ul class="mini-tags"><li>Open Source</li><li>HTML</li><li>JavaScript</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/toastlet" target="_blank" rel="noopener" aria-label="toastlet source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/toastlet" target="_blank" rel="noopener" aria-label="toastlet source code on GitHub">View</a></div>
         </div>
       </article>
       <article class="proj reveal">
         <div class="proj-cover">
-          <img src="https://repository-images.githubusercontent.com/1481384339/00c48a9d-b0fc-44c3-921c-7f09dd5d0764" alt="compare-slider" width="1200" height="630" loading="lazy" />
+          <img src="https://repository-images.githubusercontent.com/1481384339/00c48a9d-b0fc-44c3-921c-7f09dd5d0764" alt="compare-slider" width="1200" height="630" loading="lazy" decoding="async" />
         </div>
         <div class="proj-body">
           <h3>compare-slider</h3><p class="tagline">Before / after, side by side.</p>
           <p>Minimal before/after image comparison slider — smooth, glassy, zero dependencies.</p>
           <ul class="mini-tags"><li>Open Source</li><li>HTML</li><li>JavaScript</li></ul>
-          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/compare-slider" target="_blank" rel="noopener" aria-label="compare-slider source code on GitHub">Code</a></div>
+          <div class="proj-links"><a class="proj-link chev" href="https://github.com/D1YAK0/compare-slider" target="_blank" rel="noopener" aria-label="compare-slider source code on GitHub">View</a></div>
         </div>
       </article>
     </div>
@@ -1416,6 +1452,14 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
       <div class="contact-row"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><a class="v" href="https://t.me/d1yk0" target="_blank" rel="noopener">@d1yk0</a><span class="go">›</span></div>
       <div class="contact-row"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></span><a class="v" href="https://instagram.com/d1yk0m" target="_blank" rel="noopener">instagram.com/d1yk0m</a><span class="go">›</span></div>
     </div>
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="cf-head"><span class="cf-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></span><h3>Send a message</h3></div>
+      <label class="cf-field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Your name" /></label>
+      <label class="cf-field"><span>Email <em>(optional)</em></span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" /></label>
+      <label class="cf-field"><span>Message</span><textarea name="message" rows="4" placeholder="What would you like to build?"></textarea></label>
+      <button class="btn cf-send" type="submit"><span class="cf-plane"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></span><span class="cf-send-text">Send</span></button>
+      <p class="cf-note" id="cfNote" role="status"></p>
+    </form>
   </section>
 
   <!-- RESUME CTA -->
@@ -1695,10 +1739,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
       if(next!==null){e.preventDefault();commit(next);tabEls[next].btn.focus();}
     });
   });
-  /* Scroll-spy: continuous, driven by the live scroll position every
-     frame (no observer thresholds). The bead interpolates between
-     section centers as the viewport middle crosses section tops, so it
-     tracks finger scrolling with no lag. Home is tracked via the hero. */
+  /* Scroll-spy: DISCRETE. The bead stays perfectly still on the current
+     tab while scrolling between sections and only switches — with the
+     spring — once the viewport middle actually reaches the next section.
+     Never interpolate the bead with scroll position (that creep is a bug). */
   var spyTargets=[
     document.querySelector(".hero"),
     document.getElementById("projects"),
@@ -1722,18 +1766,12 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
       spyMeasure();
       var probe=scrollY+innerHeight*.5,i=0;
       while(i<spyTops.length-1&&probe>=spyTops[i+1])i++;
-      var t0=spyTops[i],
-          t1=(i<spyTops.length-1)?spyTops[i+1]:document.documentElement.scrollHeight,
-          f=t1>t0?Math.min(1,Math.max(0,(probe-t0)/(t1-t0))):0,
-          j=Math.min(i+1,centers.length-1);
-      if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
-      v=0;
-      x=centers[i]+(centers[j]-centers[i])*f;
       if(i!==target){
         target=i;
         tabEls.forEach(function(t,k){t.btn.setAttribute("aria-selected",k===i?"true":"false");});
+        startSpring();
       }
-      render();
+      /* Same section: do nothing — the bead must not move at all. */
     });
   }
   window.addEventListener("scroll",onSpyScroll,{passive:true});
@@ -1868,10 +1906,10 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
 <script>
 /* progress bar + back-to-top: painted synchronously on scroll */
 (function(){
-var doc=document.documentElement,prog=-1,lastShow=null;
+var doc=document.documentElement,prog=-1,lastShow=null,maxS=1;
+function measureMax(){maxS=Math.max(1,doc.scrollHeight-innerHeight);}
 function render(){
- var maxS=Math.max(1,doc.scrollHeight-innerHeight),
- p=Math.min(1,Math.max(0,scrollY/maxS)),
+ var p=Math.min(1,Math.max(0,scrollY/maxS)),
  show=scrollY>innerHeight*.6;
  if(Math.abs(p-prog)<.0005&&show===lastShow)return;
  prog=p;
@@ -1879,14 +1917,71 @@ function render(){
  sbRing.style.strokeDashoffset=(147.65*(1-prog)).toFixed(2);
  if(show!==lastShow){lastShow=show;sbTop.classList.toggle("show",show)}}
 addEventListener("scroll",render,{passive:true});
-addEventListener("resize",render,{passive:true});
-if(window.visualViewport)visualViewport.addEventListener("resize",render,{passive:true});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+function measureAndRender(){measureMax();render();}
+addEventListener("resize",measureAndRender,{passive:true});
+if(window.visualViewport)visualViewport.addEventListener("resize",measureAndRender,{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureAndRender);
+addEventListener("load",function(){setTimeout(measureAndRender,1500);});
 sbTop.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+measureMax();
 render();
 })();
 </script>
 
+<script>
+/* Hero geometry parallax: the big dim shape under the name drifts slowly
+   with scroll (like breathing) — transform only, rAF-throttled, and only
+   while the hero is on screen. */
+(function(){
+  var geo=document.querySelector(".hero-geo");
+  if(!geo)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY||0;
+    if(y>1600){geo.style.transform="";return;}
+    geo.style.transform="translate3d(0,"+(y*0.15).toFixed(1)+"px,0)";
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+})();
+</script>
+<script>
+/* Contact form: no backend on a static site, so sending opens the
+   visitor mail app with the message ready (mailto). The button plays a
+   calm send animation first — plane drifts away, then Sent. */
+(function(){
+  var form=document.getElementById("contactForm");
+  if(!form)return;
+  var nameEl=form.querySelector('[name="name"]'),
+      emailEl=form.querySelector('[name="email"]'),
+      msgEl=form.querySelector('[name="message"]'),
+      txt=form.querySelector(".cf-send-text"),
+      note=document.getElementById("cfNote");
+  var busy=false,resetTimer=null;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(busy)return;
+    var name=nameEl.value.trim(),msg=msgEl.value.trim(),email=emailEl.value.trim();
+    if(!name||!msg){note.textContent="Please add your name and a message.";return;}
+    if(email&&!/^[^s@]+@[^s@]+.[^s@]+$/.test(email)){note.textContent="That email doesn't look right.";return;}
+    busy=true;form.classList.add("sending");txt.textContent="Sending…";note.textContent="";
+    var subject="Website message from "+name;
+    var body=msg+(email?"\n\n— "+name+" ("+email+")":"\n\n— "+name);
+    var href="mailto:diyako1968@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    setTimeout(function(){
+      window.location.href=href;
+      form.classList.remove("sending");form.classList.add("sent");txt.textContent="Sent";
+      note.textContent="Your mail app should open with the message ready.";
+      form.reset();
+      clearTimeout(resetTimer);
+      resetTimer=setTimeout(function(){busy=false;form.classList.remove("sent");txt.textContent="Send";note.textContent="";},5000);
+    },900);
+  });
+})();
+</script>
 <script>
 
 (function () {
