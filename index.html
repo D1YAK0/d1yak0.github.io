@@ -365,13 +365,13 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
 .liquid-bead-icon svg{width:100%;height:100%;display:block;}
 
 /* ---------- HELLO INTRO ---------- */
-.intro-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 90% 65% at 50% 46%,#161616 0%,#050505 62%,#000 100%);overflow:hidden;transition:transform .85s cubic-bezier(.76,0,.24,1);will-change:transform;}
+.intro-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 90% 65% at 50% 46%,#161616 0%,#050505 62%,#000 100%);overflow:hidden;transition:opacity .55s ease;will-change:opacity;}
 .intro-overlay::before{content:"";position:absolute;inset:-48px;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:34px 34px;background-position:center;opacity:.35;mask-image:radial-gradient(ellipse 72% 58% at 50% 50%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 72% 58% at 50% 50%,#000 30%,transparent 78%);animation:introDrift 16s ease-in-out infinite alternate;}
 @keyframes introDrift{from{transform:translate3d(-14px,-8px,0)}to{transform:translate3d(14px,10px,0)}}
 .intro-halo{position:absolute;width:78vmin;height:78vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 45%,transparent 68%);animation:introHalo 3.4s ease-in-out infinite alternate;pointer-events:none;}
 @keyframes introHalo{from{opacity:.45;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
-.intro-overlay.leaving{transform:translateY(-100%);}
-.intro-overlay.leaving .intro-stage{transform:translateY(-7vh) scale(.97);opacity:0;}
+.intro-overlay.leaving{opacity:0;}
+.intro-overlay.leaving .intro-stage{opacity:0;}
 .intro-overlay.gone{display:none;}
 .intro-stage{position:relative;width:5.75em;max-width:94vw;padding:.18em .28em;font-family:"Poppins","Inter",system-ui,sans-serif;font-size:clamp(44px,12.5vw,118px);font-weight:800;line-height:1.12;letter-spacing:-.025em;color:#fff;user-select:none;transition:transform .85s cubic-bezier(.76,0,.24,1),opacity .55s ease;}
 .intro-line{display:flex;align-items:baseline;min-height:1.12em;white-space:nowrap;}
@@ -1789,9 +1789,8 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
       el.appendChild(s);
     }
     function clearTimers(){for(var i=0;i<timers.length;i++)clearTimeout(timers[i]);timers=[];}
-    /* Curtain exit (the previous animation, restored): the frame flashes
-       around the text, then the whole overlay slides up like a curtain
-       while the text lifts and fades slightly faster (parallax). */
+    /* Exit: the intro fades out while the site itself rises from the
+       bottom of the viewport into place — fast and sudden, not a curtain. */
     function curtainExit(){
       if(exiting)return;
       exiting=true;
@@ -1803,6 +1802,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
       frame.classList.remove("on");
       if(reduced){removeOverlay();return;}
       overlay.classList.add("leaving");
+      /* Site rises from the bottom: header + main + footer animate
+         translateY(100vh) -> 0 while the overlay fades. Fixed chrome
+         (tab bar, progress, back-to-top) is not animated. */
+      [document.querySelector(".site-head"),document.getElementById("main"),document.querySelector("footer")].forEach(function(el){
+        if(!el)return;
+        el.animate([{transform:"translateY(100vh)"},{transform:"translateY(0)"}],{duration:620,easing:"cubic-bezier(.22,.9,.28,1)"});
+      });
       setTimeout(removeOverlay,900);
     }
     function play(){
@@ -1844,7 +1850,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
       t+=620;
       at(t,curtainExit);
     }
-    overlay.addEventListener("pointerdown",function(){curtainExit();});
     play();
   }catch(e){removeOverlay();}
 })();
