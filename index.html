@@ -29,7 +29,7 @@
 <link rel="manifest" href="https://d1yak0.github.io/manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -560,6 +560,530 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
   .btn::before,.link-more::before,.sec-more::before,.proj-link::before,.icon-link::before{animation:none;}
 }
 
+
+/* ===== SEO GROWTH CHART — About (added 2026-12-15) =====
+   Approved chart (seo-growth-chart demo), namespaced under .seo-chart
+   so none of its classes touch the rest of the site. Draws once and
+   stays; wavy line, fill, beam/shock/sparks at the takeover, stats,
+   touch scrub. Keyframes prefixed seo* to avoid collisions. */
+.seo-chart{width:100%;max-width:860px;margin:26px auto 0;}
+
+
+  /* card with a static, soft aurora ring (painted once, never repainted) */
+  .seo-chart .card{
+    position: relative;
+    background: #101010;
+    border-radius: 30px;
+    padding: clamp(22px, 4.5vw, 40px);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04);
+  }
+
+  .seo-chart .card::before{
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from 210deg,
+      rgba(255,255,255,.04), rgba(255,255,255,.42) 12%, rgba(255,255,255,.04) 30%,
+      rgba(255,255,255,.18) 55%, rgba(255,255,255,.04) 76%, rgba(255,255,255,.04));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+
+  /* ---------- header ---------- */
+  .seo-chart .head{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .seo-chart .kicker{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #a3a3a3;
+  }
+
+  .seo-chart .kicker .dot{
+    position: relative;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #fff;
+  }
+
+  .seo-chart .kicker .dot::after{
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.5);
+    animation: seoDotPulse 2.4s ease-out infinite;
+  }
+
+  @keyframes seoDotPulse {
+    0% { transform: scale(.45); opacity: .9; }
+    70%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  .seo-chart h1{
+    font-size: clamp(26px, 4.6vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    margin-top: 10px;
+  }
+
+  .seo-chart .sub{ color: #a3a3a3; font-size: 15px; margin-top: 8px; line-height: 1.65; max-width: 46ch; }
+
+
+  .seo-chart .big{ text-align: right; flex-shrink: 0; }
+
+  .seo-chart .big .num{
+    font-size: clamp(40px, 8vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    opacity: .35;
+    transition: opacity .7s ease;
+  }
+
+  .seo-chart .big .num.live{ opacity: 1; }
+
+  .seo-chart .big .cap{ color: #a3a3a3; font-size: 13px; margin-top: 8px; }
+
+
+  /* ---------- chart ----------
+     The line draws itself once, following its own curve (stroke dash),
+     then stays. No fade out, no restart. The white fill pours in
+     behind the glowing head through a feathered reveal mask, and the
+     growth era is a soft bloom of light from the takeover point,
+     never a rectangle. */
+  .seo-chart .chart-box{
+    position: relative;
+    margin-top: clamp(14px, 3vw, 26px);
+    aspect-ratio: 720 / 360;
+    touch-action: pan-y;
+  }
+
+  .seo-chart .chart-box svg{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .seo-chart .grid{ stroke: rgba(255,255,255,.06); stroke-width: 1; stroke-dasharray: 3 6; }
+
+  .seo-chart .axis{ stroke: rgba(255,255,255,.14); stroke-width: 1; }
+
+  .seo-chart .ylabel{
+    fill: #666;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .seo-chart .takeover-line{
+    stroke: rgba(255,255,255,.2);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+    opacity: 0;
+    transition: opacity .9s ease;
+  }
+
+  .seo-chart .takeover-line.show{ opacity: 1; }
+
+  .seo-chart .takeover-dot{
+    fill: #101010;
+    stroke: #fff;
+    stroke-width: 2;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+
+  .seo-chart .takeover-dot.show{ opacity: 1; }
+
+  .seo-chart .line-glow{
+    fill: none; stroke: rgba(255,255,255,.13); stroke-width: 10;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .seo-chart .line{
+    fill: none; stroke: url(#lineGrad); stroke-width: 3.5;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* dark pulses travelling along the line: the current running through it */
+  .seo-chart .line-flow{
+    fill: none; stroke: #0a0a0a; stroke-width: 3.5;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 5 31;
+    opacity: 0; transition: opacity 1s ease;
+  }
+
+  .seo-chart .line-flow.show{ opacity: .3; animation: seoFlowDash 2.2s linear infinite; }
+
+  @keyframes seoFlowDash { to { stroke-dashoffset: -36; } }
+
+  /* once landed, the whole curve breathes like a slow wave:
+     transform only, so it stays on the GPU and never lags */
+  .seo-chart .wave{ transform-box: fill-box; transform-origin: 50% 100%; }
+
+  .seo-chart .wave.live{ animation: seoLineWave 7s ease-in-out infinite; }
+
+  @keyframes seoLineWave {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-2px) scaleY(1.012); }
+  }
+
+  /* the flat-era average, for reading the story */
+  /* takeover beam: a vertical flash of light igniting at the takeover
+     point, expanding out from it, then settling to a faint marker */
+  .seo-chart .beam{
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 88.3%;
+  }
+
+  .seo-chart .beam.ignite{ animation: seoBeamIgnite 1.6s cubic-bezier(.22,1,.36,1) forwards; }
+
+  @keyframes seoBeamIgnite {
+    0% { opacity: 0; transform: scaleY(.04); }
+    30% { opacity: .9; }
+    100% { opacity: .15; transform: scaleY(1); }
+  }
+
+  /* one expanding shockwave ring from the takeover point */
+  .seo-chart .shock{
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.8);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.08);
+    z-index: 1;
+  }
+
+  .seo-chart .shock.show{ animation: seoShockWave 1.5s cubic-bezier(.22,1,.36,1) forwards; }
+
+  @keyframes seoShockWave {
+    0% { transform: translate(-50%, -50%) scale(.08); opacity: .85; }
+    100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+  }
+
+  /* sparks shed by the travelling head while the line climbs */
+  .seo-chart .spark{
+    position: absolute;
+    left: 0; top: 0;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      #fff 0 1.6px, rgba(255,255,255,.35) 2.6px, transparent 3.5px);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    z-index: 2;
+  }
+
+  .seo-chart .avg-line{
+    stroke: rgba(255,255,255,.3); stroke-width: 1; stroke-dasharray: 5 6;
+    opacity: 0; transition: opacity .8s ease;
+  }
+
+  .seo-chart .avg-line.show{ opacity: 1; }
+
+  .seo-chart .avg-label, .seo-chart .phase-label, .seo-chart .value-label{
+    font-family: "Manrope", system-ui, sans-serif;
+  }
+
+  .seo-chart .avg-label{
+    fill: #8a8a8a; font-size: 11.5px; font-weight: 600;
+    opacity: 0; transition: opacity .8s ease;
+  }
+
+  .seo-chart .avg-label.show{ opacity: 1; }
+
+  .seo-chart .phase-label{ fill: #737373; font-size: 12.5px; font-weight: 600; }
+
+  .seo-chart .phase-label.after{ fill: #d4d4d4; }
+
+  /* one marker per month, lit as the travelling head passes it */
+  .seo-chart .point{
+    fill: #101010; stroke: rgba(255,255,255,.85); stroke-width: 1.8;
+    opacity: 0; transition: opacity .45s ease;
+  }
+
+  .seo-chart .point.after{ fill: #fff; stroke: #050505; }
+
+  .seo-chart .point.show{ opacity: 1; }
+
+  .seo-chart .value-label{
+    fill: #f5f5f5; font-size: 14px; font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    opacity: 0; transition: opacity .6s ease;
+  }
+
+  .seo-chart .value-label.dim{ fill: #a3a3a3; font-size: 12.5px; font-weight: 700; }
+
+  .seo-chart .value-label.show{ opacity: 1; }
+
+
+  /* travelling head: gradient-baked soft glow, moved by transform only */
+  .seo-chart .head-dot{
+    position: absolute;
+    left: 0; top: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      #fff 0 5px, rgba(255,255,255,.32) 6.5px, rgba(255,255,255,.1) 11px, transparent 16px);
+    pointer-events: none;
+    will-change: transform;
+    transform: translate3d(-60px, -60px, 0);
+    z-index: 2;
+  }
+
+  /* gentle breathing ring around the final point, once the line lands */
+  .seo-chart .end-ring{
+    position: absolute;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.75);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.6);
+    z-index: 1;
+  }
+
+  .seo-chart .end-ring.show{ animation: seoEndPulse 2.8s ease-out infinite; }
+
+  @keyframes seoEndPulse {
+    0% { transform: translate(-50%, -50%) scale(.6); opacity: .75; }
+    70%, 100% { transform: translate(-50%, -50%) scale(2.7); opacity: 0; }
+  }
+
+
+  .seo-chart .badge{
+    position: absolute;
+    transform: translate(-50%, -150%) scale(.92);
+    background: #fff;
+    color: #050505;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    z-index: 2;
+  }
+
+  .seo-chart .badge.show{ opacity: 1; transform: translate(-50%, -150%) scale(1); }
+
+  .seo-chart .badge::after{
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -5px;
+    width: 10px; height: 10px;
+    background: #fff;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+  }
+
+
+  /* scrub guide + dot: HTML, transform-only */
+  .seo-chart .guide{
+    position: absolute;
+    left: 0;
+    top: 7.2%;
+    height: 84.4%;
+    width: 0;
+    border-left: 1px dashed rgba(255,255,255,.32);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    z-index: 1;
+  }
+
+  .seo-chart .scrub-dot{
+    position: absolute;
+    left: 0; top: 0;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #050505;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    z-index: 2;
+  }
+
+  .seo-chart .tip{
+    position: absolute;
+    left: 0; top: 0;
+    background: #1c1c1c;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    padding: 8px 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    z-index: 3;
+  }
+
+  .seo-chart .tip.show{ opacity: 1; }
+
+  .seo-chart .tip .m{ color: #a3a3a3; font-size: 12px; font-weight: 600; }
+
+  .seo-chart .tip .v{ font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+
+  /* ---------- footer stats ---------- */
+  .seo-chart .foot{
+    margin-top: clamp(16px, 3vw, 24px);
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  .seo-chart .stats{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px clamp(16px, 4vw, 40px);
+  }
+
+  .seo-chart .stat .v{ font-size: clamp(21px, 3.4vw, 27px); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+  .seo-chart .stat .k{ color: #d4d4d4; font-size: 13px; margin-top: 4px; font-weight: 700; }
+
+  .seo-chart .stat .s{ color: #737373; font-size: 12.5px; margin-top: 2px; font-weight: 600; }
+
+  .seo-chart .facts{
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px dashed rgba(255,255,255,.1);
+    color: #a3a3a3; font-size: 13.5px; font-weight: 600;
+  }
+
+  .seo-chart .facts strong{ color: #f5f5f5; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 560px) {
+    .seo-chart .stats{ grid-template-columns: repeat(2, 1fr); }}
+
+
+  /* ---------- about the specialist ---------- */
+  .seo-chart .about{
+    margin-top: clamp(20px, 3.5vw, 28px);
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  .seo-chart .about h2{
+    font-size: clamp(19px, 3vw, 23px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+
+  .seo-chart .about p{
+    color: #b5b5b5;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-top: 8px;
+    max-width: 68ch;
+  }
+
+  .seo-chart .about p strong{ color: #f5f5f5; font-weight: 700; }
+
+
+  /* low-light aurora pills, same language as the rest of the site:
+     two soft rings cross-fading on opacity only, so the light drifts
+     around each pill without ever repainting it */
+  .seo-chart .chips{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+  .seo-chart .chip{
+    position: relative;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d4d4d4;
+    background: #151515;
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: 0 0 16px rgba(255,255,255,.035);
+  }
+
+  .seo-chart .chip::before, .seo-chart .chip::after{
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .seo-chart .chip::before{
+    background: conic-gradient(from 40deg,
+      rgba(255,255,255,.05), rgba(255,255,255,.4) 18%, rgba(255,255,255,.05) 42%,
+      rgba(255,255,255,.16) 68%, rgba(255,255,255,.05));
+    animation: seoChipGlow 7s ease-in-out infinite alternate;
+  }
+
+  .seo-chart .chip::after{
+    background: conic-gradient(from 220deg,
+      rgba(255,255,255,.05), rgba(255,255,255,.38) 18%, rgba(255,255,255,.05) 42%,
+      rgba(255,255,255,.14) 68%, rgba(255,255,255,.05));
+    animation: seoChipGlow 7s ease-in-out infinite alternate-reverse;
+  }
+
+  .seo-chart .chip:nth-child(2)::before, .seo-chart .chip:nth-child(2)::after{ animation-delay: -1.4s; }
+
+  .seo-chart .chip:nth-child(3)::before, .seo-chart .chip:nth-child(3)::after{ animation-delay: -2.8s; }
+
+  .seo-chart .chip:nth-child(4)::before, .seo-chart .chip:nth-child(4)::after{ animation-delay: -4.2s; }
+
+  .seo-chart .chip:nth-child(5)::before, .seo-chart .chip:nth-child(5)::after{ animation-delay: -5.6s; }
+
+  @keyframes seoChipGlow {
+    from { opacity: .25; }
+    to { opacity: 1; }
+  }
+
+
+  @media (max-width: 560px) {
+    .seo-chart .big{ text-align: left; }}
+
+  @media (prefers-reduced-motion: reduce) {
+    .seo-chart .kicker .dot::after, .seo-chart .chip::before, .seo-chart .chip::after, .seo-chart .end-ring.show, .seo-chart .shock.show, .seo-chart .beam.ignite, .seo-chart .wave.live, .seo-chart .line-flow.show{ animation: none; }
+
+    .seo-chart .line-flow.show{ opacity: 0; }
+
+    .seo-chart .shock.show{ opacity: 0; }
+
+    .seo-chart .beam.ignite{ opacity: .15; }
+
+    .seo-chart .spark{ display: none; }
+
+    .seo-chart .chip::before{ opacity: .7; }
+
+    .seo-chart .chip::after{ opacity: 0; }}
+
 </style>
 </head>
 <body>
@@ -750,6 +1274,120 @@ body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
   <section id="about">
     <div class="sec-head reveal"><h2 class="title">About</h2></div>
     <p class="lead reveal">I'm a curious programmer who turns ideas into working websites and tools. I also help with speed, bug fixes, and maintenance — and with redesigning old websites and fixing mobile display issues. Beginner Full-Stack Developer. I'm also an SEO specialist, and I can help your website grow significantly.</p>
+    <div class="seo-chart reveal">
+    <section class="card" aria-label="Organic traffic growth chart">
+      <div class="head">
+        <div>
+          <span class="kicker"><span class="dot"></span> SEO · Organic traffic</span>
+          <h1>Flat for months. Then I took over.</h1>
+          <p class="sub">Traffic swung up and down with no real direction. The moment I took over the SEO, it broke away and shot straight up.</p>
+        </div>
+        <div class="big">
+          <div class="num" id="bigNum">+0%</div>
+          <div class="cap">since I took over</div>
+        </div>
+      </div>
+
+      <div class="chart-box" id="chartBox">
+        <svg id="base" viewBox="0 0 720 360" role="img" aria-label="Line chart of monthly visits swinging between 16K and 36K, then jumping to 215K after the SEO takeover">
+          <g id="gridG"></g>
+        </svg>
+        <svg viewBox="0 0 720 360" aria-hidden="true">
+          <defs>
+            <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".34" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity=".15" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity=".02" />
+            </linearGradient>
+            <linearGradient id="fillGradAfter" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".3" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity=".12" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="afterClip"><rect id="afterClipRect" x="0" y="0" width="0" height="360" /></clipPath>
+            <!-- soft light bloom radiating from the takeover point:
+                 no rectangle, no hard edges anywhere -->
+            <radialGradient id="bloomGrad" gradientUnits="userSpaceOnUse" cx="461" cy="295" r="330">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".11" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity=".05" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity=".5" />
+              <stop offset="88%" stop-color="#ffffff" stop-opacity=".95" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity=".25" />
+            </linearGradient>
+            <!-- entrance reveal: the fill and the bloom are uncovered
+                 behind the travelling head with a feathered edge, so
+                 the future silhouette never shows before the line -->
+            <linearGradient id="featherGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#000000" />
+            </linearGradient>
+            <mask id="revealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="360">
+              <rect id="maskSolid" x="0" y="0" width="0" height="360" fill="#ffffff" />
+              <rect id="maskFeather" x="-90" y="0" width="90" height="360" fill="url(#featherGrad)" />
+            </mask>
+            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8a8a8a" />
+              <stop offset="52%" stop-color="#e5e5e5" />
+              <stop offset="75%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+          </defs>
+          <g id="waveG" class="wave">
+            <g mask="url(#revealMask)">
+              <rect id="bloom" x="0" y="0" width="720" height="360" fill="url(#bloomGrad)" opacity="0.3" />
+              <path id="area" fill="url(#fillGrad)" d="" />
+              <path id="areaAfter" fill="url(#fillGradAfter)" clip-path="url(#afterClip)" opacity="0" d="" />
+            </g>
+            <path id="lineGlow" class="line-glow" d="" />
+            <path id="line" class="line" d="" />
+            <path id="lineFlow" class="line-flow" d="" />
+          </g>
+          <rect id="beam" class="beam" width="2" fill="url(#beamGrad)" />
+          <g id="points"></g>
+          <g id="labels"></g>
+          <circle id="takeoverDot" class="takeover-dot" r="4.5" />
+        </svg>
+        <div class="guide" id="guide"></div>
+        <div class="scrub-dot" id="scrubDot"></div>
+        <div class="end-ring" id="endRing"></div>
+        <div class="shock" id="shock"></div>
+        <div class="head-dot" id="headDot"></div>
+        <div class="badge" id="badge">I took over here</div>
+        <div class="tip" id="tip"><div class="m" id="tipMonth"></div><div class="v" id="tipVal"></div></div>
+      </div>
+
+      <div class="foot">
+        <div class="stats">
+          <div class="stat"><div class="v">21K</div><div class="k">Before</div><div class="s">visits a month</div></div>
+          <div class="stat"><div class="v" id="nowVal">21K</div><div class="k">After</div><div class="s">visits a month</div></div>
+          <div class="stat"><div class="v">+924%</div><div class="k">Total growth</div><div class="s">21K to 215K</div></div>
+          <div class="stat"><div class="v">10.2&times;</div><div class="k">More traffic</div><div class="s">than the flat months</div></div>
+        </div>
+        <div class="facts">
+          <span><strong>8 months</strong> going nowhere</span>
+          <span><strong>25K</strong> average before</span>
+          <span><strong>4 months</strong> to the peak</span>
+          <span><strong>+194K</strong> new visits a month</span>
+        </div>
+      </div>
+
+      <div class="about">
+        <h2>I am an SEO specialist</h2>
+        <p>I help websites rank higher on Google and turn search into steady organic traffic. I work on technical SEO, on page optimization, keyword research, content structure and local SEO, and <strong>I can grow your site a long way</strong>, from flat monthly swings to the jump you see above.</p>
+        <div class="chips">
+          <span class="chip">Technical SEO</span>
+          <span class="chip">On page optimization</span>
+          <span class="chip">Keyword research</span>
+          <span class="chip">Content structure</span>
+          <span class="chip">Local SEO</span>
+        </div>
+      </div>
+    </section>
+    </div>
     <p class="small-label reveal">Together, we can build</p>
     <div class="grid4 stagger">
       <div class="build-card reveal"><h3>Websites</h3><p>Personal, business, and online stores.</p></div>
@@ -1244,5 +1882,373 @@ render();
 })();
 </script>
 
+<script>
+
+(function () {
+  /* swings up and down with no direction, then the takeover and the jump */
+  var DATA   = [21, 16, 27, 18, 31, 23, 36, 28, 52, 88, 142, 215]; // thousand visits per month
+  var TAKEOVER = 7; /* last flat point: the takeover, then the jump */
+  var W = 720, H = 360, L = 54, R = 26, T = 26, B = 30, MAX = 240;
+  var iw = W - L - R, ih = H - T - B;
+
+  function x(i) { return L + (iw * i) / (DATA.length - 1); }
+  function y(v) { return T + ih * (1 - v / MAX); }
+  function valAtY(py) { return MAX * (1 - (py - T) / ih); }
+
+  var svgNS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(svgNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  /* grid + axis numbers, painted once */
+  var gridG = document.getElementById("gridG");
+  [0, 60, 120, 180, 240].forEach(function (v) {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": v === 0 ? "axis" : "grid" }, gridG);
+    var t = el("text", { x: L - 10, y: y(v) + 4, "text-anchor": "end", "class": "ylabel" }, gridG);
+    t.textContent = v === 0 ? "0" : v + "K";
+  });
+  /* the flat era's average: the line the traffic kept falling back to */
+  var AVG_BEFORE = 25;
+  var avgLine = el("line", {
+    x1: L, x2: x(TAKEOVER), y1: y(AVG_BEFORE), y2: y(AVG_BEFORE), "class": "avg-line"
+  }, gridG);
+  var avgLabel = el("text", {
+    x: x(1) + 8, y: y(AVG_BEFORE) - 9, "class": "avg-label"
+  }, gridG);
+  avgLabel.textContent = "avg " + AVG_BEFORE + "K before";
+  /* faint marker where the takeover happens */
+  var takeoverLine = el("line", {
+    x1: x(TAKEOVER), x2: x(TAKEOVER), y1: T, y2: y(0), "class": "takeover-line"
+  }, gridG);
+  /* phase names under the axis, no month labels */
+  var phaseBefore = el("text", {
+    x: (L + x(TAKEOVER)) / 2, y: H - 7, "text-anchor": "middle", "class": "phase-label"
+  }, gridG);
+  phaseBefore.textContent = "Before · flat";
+  var phaseAfter = el("text", {
+    x: (x(TAKEOVER) + W - R) / 2, y: H - 7, "text-anchor": "middle", "class": "phase-label after"
+  }, gridG);
+  phaseAfter.textContent = "After takeover";
+
+  /* smooth path (Catmull-Rom -> cubic bezier) */
+  var pts = DATA.map(function (v, i) { return [x(i), y(v)]; });
+  function smoothPath(p) {
+    var d = "M" + p[0][0] + "," + p[0][1];
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[Math.max(0, i - 1)], p1 = p[i], p2 = p[i + 1], p3 = p[Math.min(p.length - 1, i + 2)];
+      /* looser tension than plain Catmull-Rom: open, flowing waves */
+      var c1x = p1[0] + (p2[0] - p0[0]) / 4.6, c1y = p1[1] + (p2[1] - p0[1]) / 4.6;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 4.6, c2y = p2[1] - (p3[1] - p1[1]) / 4.6;
+      d += "C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) +
+           " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  var lineD = smoothPath(pts);
+  var line = document.getElementById("line");
+  var lineGlow = document.getElementById("lineGlow");
+  var area = document.getElementById("area");
+  var areaAfter = document.getElementById("areaAfter");
+  var lineFlow = document.getElementById("lineFlow");
+  var waveG = document.getElementById("waveG");
+  line.setAttribute("d", lineD);
+  lineGlow.setAttribute("d", lineD);
+  lineFlow.setAttribute("d", lineD);
+  /* fill runs a little past the axis so the wave never lifts it clear */
+  var areaD = lineD + "L" + x(DATA.length - 1) + "," + (y(0) + 8) + "L" + x(0) + "," + (y(0) + 8) + "Z";
+  area.setAttribute("d", areaD);
+  /* a brighter fill clipped to the growth era, so the jump glows more */
+  areaAfter.setAttribute("d", areaD);
+  var afterClipRect = document.getElementById("afterClipRect");
+  afterClipRect.setAttribute("x", x(TAKEOVER));
+  afterClipRect.setAttribute("width", W - R - x(TAKEOVER));
+
+  /* entrance pieces: the bloom centred on the takeover point, the
+     beam standing on it, and the feathered reveal mask that uncovers
+     fill + bloom behind the travelling head */
+  var bloom = document.getElementById("bloom");
+  var bloomGrad = document.getElementById("bloomGrad");
+  bloomGrad.setAttribute("cx", x(TAKEOVER));
+  bloomGrad.setAttribute("cy", y(DATA[TAKEOVER]));
+  var beam = document.getElementById("beam");
+  beam.setAttribute("x", x(TAKEOVER) - 1);
+  beam.setAttribute("y", T);
+  beam.setAttribute("height", ih);
+  var maskSolid = document.getElementById("maskSolid");
+  var maskFeather = document.getElementById("maskFeather");
+
+  /* a marker on every month, plus the three numbers that tell the story */
+  var pointsG = document.getElementById("points");
+  var pointEls = DATA.map(function (v, i) {
+    return el("circle", {
+      cx: x(i), cy: y(v), r: i > TAKEOVER ? 4 : 3.6,
+      "class": "point" + (i > TAKEOVER ? " after" : "")
+    }, pointsG);
+  });
+  var labelsG = document.getElementById("labels");
+  function valueLabel(text, lx, ly, anchor, dim) {
+    var t = el("text", {
+      x: lx, y: ly, "text-anchor": anchor,
+      "class": "value-label" + (dim ? " dim" : "")
+    }, labelsG);
+    t.textContent = text;
+    return t;
+  }
+  var startLabel = valueLabel(DATA[0] + "K", x(0), y(DATA[0]) - 15, "middle", true);
+  var takeoverLabel = valueLabel(DATA[TAKEOVER] + "K", x(TAKEOVER), y(DATA[TAKEOVER]) + 24, "middle", true);
+  var peakLabel = valueLabel(DATA[DATA.length - 1] + "K visits",
+    x(DATA.length - 1), y(DATA[DATA.length - 1]) - 17, "end", false);
+  var takeoverDot = document.getElementById("takeoverDot");
+  takeoverDot.setAttribute("cx", x(TAKEOVER));
+  takeoverDot.setAttribute("cy", y(DATA[TAKEOVER]));
+
+  var headDot = document.getElementById("headDot");
+  var endRing = document.getElementById("endRing");
+  var shock = document.getElementById("shock");
+  var badge = document.getElementById("badge");
+  var bigNum = document.getElementById("bigNum");
+  var nowVal = document.getElementById("nowVal");
+  var chartBox = document.getElementById("chartBox");
+
+  /* cached box size: no layout reads inside the animation */
+  var boxW = 0, boxH = 0;
+  function measure() {
+    var r = chartBox.getBoundingClientRect();
+    boxW = r.width; boxH = r.height;
+    var bx = x(TAKEOVER) / W * boxW;
+    badge.style.left = Math.max(76, Math.min(boxW - 76, bx)) + "px";
+    badge.style.top = (y(DATA[TAKEOVER]) / H * boxH) + "px";
+    endRing.style.left = (x(DATA.length - 1) / W * boxW) + "px";
+    endRing.style.top = (y(DATA[DATA.length - 1]) / H * boxH) + "px";
+    shock.style.left = bx + "px";
+    shock.style.top = (y(DATA[TAKEOVER]) / H * boxH) + "px";
+  }
+  measure();
+
+  /* pooled sparks: shed by the head during the climb, each one a
+     transform + opacity WAAPI run, so nothing ever repaints layout */
+  var sparkPool = [], sparkIdx = 0, lastSpark = 0;
+  for (var si = 0; si < 26; si++) {
+    var sp = document.createElement("div");
+    sp.className = "spark";
+    chartBox.appendChild(sp);
+    sparkPool.push(sp);
+  }
+  function spawnSpark(px, py) {
+    var s = sparkPool[sparkIdx++ % sparkPool.length];
+    if (!s.animate) return;
+    var dx = -(14 + Math.random() * 46);
+    var dy = 10 + Math.random() * 44;
+    s.animate([
+      { transform: "translate3d(" + px + "px," + py + "px,0) translate(-50%,-50%) scale(1)", opacity: .95 },
+      { transform: "translate3d(" + (px + dx) + "px," + (py + dy) + "px,0) translate(-50%,-50%) scale(.25)", opacity: 0 }
+    ], { duration: 650 + Math.random() * 500, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+
+  /* sample the curve once; the draw only reads this table */
+  var LEN = line.getTotalLength();
+  var N = 240, samples = [];
+  for (var s = 0; s <= N; s++) {
+    var pos = line.getPointAtLength(LEN * s / N);
+    var v = Math.max(0, valAtY(pos.y));
+    samples.push({
+      fx: pos.x / W, fy: pos.y / H,
+      raw: v,
+      val: Math.round(v)
+    });
+  }
+  /* arc-length progress at which the head reaches the takeover point */
+  var takeoverP = 1;
+  for (var s2 = 0; s2 <= N; s2++) {
+    if (samples[s2].fx >= x(TAKEOVER) / W) { takeoverP = s2 / N; break; }
+  }
+  /* arc-length progress at which the head reaches each month marker */
+  var pointP = DATA.map(function (v, i) {
+    for (var s3 = 0; s3 <= N; s3++) {
+      if (samples[s3].fx >= x(i) / W - 0.001) return s3 / N;
+    }
+    return 1;
+  });
+
+  /* the line draws along its own curve via stroke dash: no straight
+     filling edge, and once it lands it stays for good */
+  line.style.strokeDasharray = LEN;
+  lineGlow.style.strokeDasharray = LEN;
+
+  var currentP = 0, lastPct = null, lastVal = null;
+  var takeoverShown = false, finished = false, avgShown = false, nextPoint = 0;
+  var drawing = false;
+
+  function applyProgress(p) {
+    currentP = p;
+    var offset = LEN * (1 - p);
+    line.style.strokeDashoffset = offset;
+    lineGlow.style.strokeDashoffset = offset;
+
+    var smp = samples[Math.round(p * N)];
+    /* how far through the jump we are, 0 before the takeover, 1 at the peak */
+    var af = Math.max(0, Math.min(1, (p - takeoverP) / (1 - takeoverP)));
+    var headPx = smp.fx * boxW, headPy = smp.fy * boxH;
+    /* the head's glow swells as the climb steepens */
+    headDot.style.transform =
+      "translate3d(" + headPx.toFixed(1) + "px," + headPy.toFixed(1) +
+      "px,0) translate(-50%,-50%) scale(" + (1 + 0.4 * af).toFixed(3) + ")";
+
+    /* the entrance: fill + bloom are uncovered behind the head with a
+       90-unit feather, so the white pours in along the curve instead
+       of the whole silhouette fading up at once. Near the landing the
+       reveal runs past the peak so nothing stays half-faded. */
+    var revealX = smp.fx * W;
+    if (p > 0.97) revealX += (p - 0.97) / 0.03 * 140;
+    maskSolid.setAttribute("width", Math.max(0, revealX - 70).toFixed(1));
+    maskFeather.setAttribute("x", (revealX - 70).toFixed(1));
+
+    /* sparks fly off the head while it climbs */
+    if (drawing && p > takeoverP && p < 1) {
+      var now = performance.now();
+      if (now - lastSpark > 40) {
+        lastSpark = now;
+        spawnSpark(headPx, headPy);
+      }
+    }
+    var pct = p < takeoverP ? 0
+      : Math.max(0, Math.round((smp.raw - DATA[TAKEOVER]) / DATA[TAKEOVER] * 100));
+    if (pct !== lastPct) {
+      lastPct = pct;
+      bigNum.textContent = "+" + pct + "%";
+    }
+    if (smp.val !== lastVal) {
+      lastVal = smp.val;
+      nowVal.textContent = smp.val + "K";
+    }
+
+    /* month markers light up as the head passes them */
+    while (nextPoint < pointEls.length && p >= pointP[nextPoint]) {
+      pointEls[nextPoint].classList.add("show");
+      if (nextPoint === 0) startLabel.classList.add("show");
+      nextPoint++;
+    }
+    if (!avgShown && p > 0.12) {
+      avgShown = true;
+      avgLine.classList.add("show");
+      avgLabel.classList.add("show");
+    }
+
+    /* the growth era glows brighter as the jump builds: its own fill
+       swells in and the bloom around the takeover point ignites */
+    areaAfter.setAttribute("opacity", (af * af * (3 - 2 * af) * 0.85).toFixed(3));
+    bloom.setAttribute("opacity", (0.3 + 0.7 * af).toFixed(3));
+
+    if (!takeoverShown && p >= takeoverP) {
+      takeoverShown = true;
+      badge.classList.add("show");
+      takeoverLine.classList.add("show");
+      takeoverDot.classList.add("show");
+      takeoverLabel.classList.add("show");
+      /* the takeover moment itself: beam flash + shockwave ring */
+      beam.classList.add("ignite");
+      shock.classList.add("show");
+      bigNum.classList.add("live");
+    }
+    if (p >= 1 && !finished) {
+      finished = true;
+      endRing.classList.add("show");
+      peakLabel.classList.add("show");
+      /* landed for good, but alive: the wave and the current start */
+      waveG.classList.add("live");
+      lineFlow.classList.add("show");
+    }
+  }
+
+  /* one soft draw: slow through the swings, fast through the jump,
+     gentle landing at the top. Then it simply stays. */
+  var DRAW = 3000;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var elapsed = 0, lastTs = null, started = false;
+
+  function ease(u) {
+    return (1 - Math.cos(Math.PI * Math.pow(u, 1.35))) / 2;
+  }
+  function frame(ts) {
+    if (lastTs !== null) elapsed += Math.min(50, ts - lastTs);
+    lastTs = ts;
+    var u = Math.min(1, elapsed / DRAW);
+    drawing = u < 1;
+    applyProgress(ease(u));
+    if (u < 1) requestAnimationFrame(frame);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    if (reduced) { applyProgress(1); return; }
+    applyProgress(0);
+    requestAnimationFrame(frame);
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); start(); }
+    }, { threshold: 0.15 });
+    io.observe(chartBox);
+  } else {
+    start();
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measure();
+      applyProgress(currentP); /* reposition the head at the new size */
+    }, 120);
+  });
+
+  /* scrub with pointer to read any month; the chart itself never resets */
+  var guide = document.getElementById("guide");
+  var scrubDot = document.getElementById("scrubDot");
+  var tip = document.getElementById("tip");
+  var tipMonth = document.getElementById("tipMonth");
+  var tipVal = document.getElementById("tipVal");
+  var resumeTimer = null;
+
+  function scrub(e) {
+    clearTimeout(resumeTimer);
+    var r = chartBox.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width * W;
+    var i = Math.round((px - L) / iw * (DATA.length - 1));
+    i = Math.max(0, Math.min(DATA.length - 1, i));
+    var gx = x(i) / W * boxW, gy = y(DATA[i]) / H * boxH;
+    guide.style.transform = "translate3d(" + gx.toFixed(1) + "px,0,0)";
+    guide.style.opacity = 1;
+    scrubDot.style.transform =
+      "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0) translate(-50%,-50%)";
+    scrubDot.style.opacity = 1;
+    tipMonth.textContent = i < TAKEOVER ? "Before" : (i === TAKEOVER ? "I took over" : "After");
+    tipVal.textContent = DATA[i] + "K visits";
+    var tx = Math.max(56, Math.min(boxW - 56, gx));
+    tip.style.transform =
+      "translate3d(" + tx.toFixed(1) + "px," + gy.toFixed(1) + "px,0) translate(-50%,calc(-100% - 14px))";
+    tip.classList.add("show");
+  }
+  function unscrub() {
+    guide.style.opacity = 0;
+    scrubDot.style.opacity = 0;
+    tip.classList.remove("show");
+  }
+  chartBox.addEventListener("pointermove", scrub);
+  chartBox.addEventListener("pointerdown", scrub);
+  chartBox.addEventListener("pointerleave", unscrub);
+  chartBox.addEventListener("pointerup", function (e) {
+    if (e.pointerType !== "mouse") {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(unscrub, 1400);
+    }
+  });
+})();
+
+</script>
 </body>
 </html>
