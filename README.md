@@ -1,3 +1,9 @@
+<p align="center">
+    <img src="logo-d.webp" alt="Diyako Hunter logo" width="200">
+</p>
+
+![Featured banner](featured-banner.webp)
+
 # diyako hunter
 
 **Front-End Developer · JavaScript · HTML · CSS · Git**
